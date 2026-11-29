@@ -59,6 +59,9 @@ starting value, calibrated later on the golden set's unanswerable slice. |
 | `GEN_MODEL` | `gemini-2.5-flash` | The Gemini model that writes the grounded answers. |
 | `JUDGE_MODEL` | `gemini-2.5-flash` | The Gemini model that judges faithfulness in the nightly eval. |
 | `ADMIN_TOKEN` | _(unset)_ | The token my admin endpoints require — I set it in `.env` and keep it secret. |
+| `GROQ_API_KEY` | _(unset)_ | Optional — my Groq key (free tier). When set, `llama-3.3-70b-versatile` takes over if the Gemini generator fails; without it there is no failover. |
+| `JINA_API_KEY` | _(unset)_ | Optional — my Jina key (free tier). The preferred reranker (`jina-reranker-v2-base-multilingual`); without it — and without Cohere — the pipeline keeps the RRF order and skips reranking. |
+| `COHERE_API_KEY` | _(unset)_ | Optional — my Cohere key (free tier). The fallback reranker (`rerank-v3.5`), used only when Jina is unset. |
 
 ## Evaluate
 
