@@ -30,7 +30,10 @@ export async function ingestAll(opts?: { force?: boolean; useLlmPrefix?: boolean
   const embedder = getEmbedder();
   const prefixer = opts?.useLlmPrefix && cfg.GEMINI_API_KEY ? getGenerator() : null;
   const dir = cfg.CORPUS_DIR;
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
+  const files = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.md') && f.toLowerCase() !== 'readme.md')
+    .sort();
   const reports: IngestReport[] = [];
 
   for (const file of files) {
